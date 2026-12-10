@@ -37,6 +37,7 @@
   .snow i b { display: block; animation: sway ease-in-out infinite alternate; }
   @keyframes fall { to { transform: translateY(110vh); } }
   @keyframes sway { from { transform: translateX(-18px) rotate(0deg); } to { transform: translateX(18px) rotate(180deg); } }
+  .snow i.cash { animation-iteration-count: 1; }
   .snow i.cash b { animation: flutter ease-in-out infinite alternate; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
   @keyframes flutter { 0% { transform: translateX(-18px) rotate(-35deg) rotateY(0deg); } 50% { transform: translateX(6px) rotate(10deg) rotateY(160deg); } 100% { transform: translateX(18px) rotate(35deg) rotateY(360deg); } }
   main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 28px 18px 40px; }
@@ -179,7 +180,7 @@ let data = null;
 
 function snow() {
   const s = document.getElementById("snow");
-  const n = innerWidth < 600 ? 45 : 80;
+  const n = innerWidth < 600 ? 30 : 55;
   for (let i = 0; i < n; i++) {
     const f = document.createElement("i"), b = document.createElement("b");
     const flake = Math.random() < .45;
@@ -187,14 +188,6 @@ function snow() {
     b.textContent = flake ? "❄" : "•";
     b.style.cssText = `font-size:${sz}px;opacity:${flake ? .35 + Math.random()*.45 : .5};animation-duration:${2+Math.random()*3}s`;
     f.style.cssText = `left:${Math.random()*100}vw;animation-duration:${(flake ? 9 : 7) + Math.random()*12}s;animation-delay:${-Math.random()*20}s`;
-    f.appendChild(b); s.appendChild(f);
-  }
-  const nc = innerWidth < 600 ? 14 : 24, money = ["💵","💵","💵","💰","💸"];
-  for (let i = 0; i < nc; i++) {
-    const f = document.createElement("i"), b = document.createElement("b");
-    f.className = "cash"; b.textContent = money[Math.floor(Math.random()*money.length)];
-    b.style.cssText = `font-size:${20 + Math.random()*16}px;animation-duration:${1.2+Math.random()*1.6}s`;
-    f.style.cssText = `left:${Math.random()*96}vw;animation-duration:${8 + Math.random()*9}s;animation-delay:${-Math.random()*17}s`;
     f.appendChild(b); s.appendChild(f);
   }
   const L = document.getElementById("lights"), cols = ["#ff4d4d", "#ffd23f", "#3ddc84", "#4dabff", "#ff7ad9"];
@@ -297,6 +290,18 @@ function toast(msg) {
   const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 4500);
 }
+function cashBurst() {
+  const s = document.getElementById("snow"), money = ["💵","💵","💵","💰","💸"];
+  const n = innerWidth < 600 ? 9 : 14;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement("i"), b = document.createElement("b");
+    f.className = "cash"; b.textContent = money[Math.floor(Math.random()*money.length)];
+    b.style.cssText = `font-size:${20 + Math.random()*14}px;animation-duration:${1.2+Math.random()*1.6}s`;
+    f.style.cssText = `left:${Math.random()*94}vw;animation-duration:${6 + Math.random()*3}s;animation-delay:${Math.random()*2.5}s`;
+    f.addEventListener("animationend", e => { if (e.target === f) f.remove(); });
+    f.appendChild(b); s.appendChild(f);
+  }
+}
 function sleigh() {
   const s = document.getElementById("sleigh"); s.style.top = (10 + Math.random() * 45) + "vh";
   s.classList.remove("go"); void s.offsetWidth; s.classList.add("go");
@@ -320,8 +325,9 @@ render = function () {
 
 snow();
 load();
-setTimeout(sleigh, 3000);
-setInterval(sleigh, 25000);
+// one thing at a time: money shower, then quiet, then the sleigh, then quiet (45 s loop)
+setTimeout(() => { cashBurst(); setInterval(cashBurst, 45000); }, 4000);
+setTimeout(() => { sleigh(); setInterval(sleigh, 45000); }, 26000);
 if (location.hash === "#party") setTimeout(() => { confetti(); toast("🎉 New deal on the board!"); }, 1500);
 setInterval(tick, 1000);
 setInterval(load, 5 * 60 * 1000);
