@@ -1,0 +1,52 @@
+{
+ "title": "Christmas Bonus Challenge",
+ "prize": 1000,
+ "min_kwh": 1000000,
+ "start": "2026-12-01",
+ "end": "2026-12-24",
+ "deadline_iso": "2026-12-25T00:00:00-06:00",
+ "updated_iso": "2026-12-10T14:11:10.169232-06:00",
+ "updated_label": "2:11 PM Thu 12/10",
+ "players": [
+  {
+   "name": "Jake",
+   "nickname": "The Flash",
+   "kwh": 2312004,
+   "deals": 1,
+   "qualified": true,
+   "is_louie": false
+  },
+  {
+   "name": "Louie",
+   "nickname": "Beast Mode",
+   "kwh": 52624,
+   "deals": 3,
+   "qualified": false,
+   "is_louie": true
+  },
+  {
+   "name": "Bryan",
+   "nickname": "",
+   "kwh": 0,
+   "deals": 0,
+   "qualified": false,
+   "is_louie": false
+  },
+  {
+   "name": "Lisa",
+   "nickname": "",
+   "kwh": 0,
+   "deals": 0,
+   "qualified": false,
+   "is_louie": false
+  },
+  {
+   "name": "Yvonne",
+   "nickname": "",
+   "kwh": 0,
+   "deals": 0,
+   "qualified": false,
+   "is_louie": false
+  }
+ ]
+}
