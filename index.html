@@ -301,7 +301,7 @@ function cashBurst() {
     const f = document.createElement("i"), b = document.createElement("b");
     f.className = "cash"; b.textContent = money[Math.floor(Math.random()*money.length)];
     b.style.cssText = `font-size:${20 + Math.random()*14}px;animation-duration:${1.2+Math.random()*1.6}s`;
-    f.style.cssText = `left:${Math.random()*94}vw;animation-duration:${1.6 + Math.random()*0.6}s;animation-delay:${Math.random()*0.4}s`;
+    f.style.cssText = `left:${Math.random()*94}vw;animation-duration:${5 + Math.random()*2}s;animation-delay:${Math.random()*2}s`;
     f.addEventListener("animationend", e => { if (e.target === f) f.remove(); });
     f.appendChild(b); s.appendChild(f);
   }
@@ -329,9 +329,9 @@ render = function () {
 
 snow();
 load();
-// snow + quick money drop every 10 s; sleigh every 4th wave
+// snow every 10 s, money every 20 s (same speed as snow), sleigh every 4th wave
 let waves = 0;
-function wave() { snowWave(); cashBurst(); if (waves++ % 4 === 1) setTimeout(sleigh, 2000); }
+function wave() { snowWave(); if (waves % 2 === 0) cashBurst(); if (waves++ % 4 === 1) setTimeout(sleigh, 2000); }
 setTimeout(() => { wave(); setInterval(wave, 10000); }, 1500);
 if (location.hash === "#party") setTimeout(() => { confetti(); toast("🎉 New deal on the board!"); }, 1500);
 setInterval(tick, 1000);
