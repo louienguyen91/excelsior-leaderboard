@@ -329,9 +329,10 @@ render = function () {
 
 snow();
 load();
-// 40 s loop: snow + quick money drop (about 9 s), sleigh (about 9 s), then the screen sits clear
-function wave() { snowWave(); cashBurst(); setTimeout(sleigh, 11000); }
-setTimeout(() => { wave(); setInterval(wave, 40000); }, 1500);
+// snow + quick money drop every 10 s; sleigh every 4th wave
+let waves = 0;
+function wave() { snowWave(); cashBurst(); if (waves++ % 4 === 1) setTimeout(sleigh, 2000); }
+setTimeout(() => { wave(); setInterval(wave, 10000); }, 1500);
 if (location.hash === "#party") setTimeout(() => { confetti(); toast("🎉 New deal on the board!"); }, 1500);
 setInterval(tick, 1000);
 setInterval(load, 5 * 60 * 1000);
