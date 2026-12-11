@@ -40,6 +40,8 @@
   .snow i.cash, .snow i.once { animation-iteration-count: 1; }
   .snow i.cash b { animation: flutter ease-in-out infinite alternate; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
   @keyframes flutter { 0% { transform: translateX(-18px) rotate(-35deg) rotateY(0deg); } 50% { transform: translateX(6px) rotate(10deg) rotateY(160deg); } 100% { transform: translateX(18px) rotate(35deg) rotateY(360deg); } }
+  .waiting { margin: 18px 0 6px; padding: 16px 18px; border: 1px dashed rgba(255,210,63,.5); border-radius: 18px; text-align: center; color: #f4ecd2; font-size: 15px; line-height: 1.5; background: rgba(255,255,255,.04); }
+  .waiting b { color: var(--gold); }
   main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 28px 18px 40px; }
   header { text-align: center; }
   .brand { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.6); font-weight: 700; }
@@ -226,13 +228,15 @@ function card(p, rank, lead) {
 
 function render() {
   const q = data.players.filter(p => p.qualified);
-  const nq = data.players.filter(p => !p.qualified);
+  const nq = data.players.filter(p => !p.qualified && p.kwh > 0);
+  const waiting = data.players.filter(p => !(p.kwh > 0)).length;
   let h = "";
   if (q.length) {
     h += `<h2 class="q">🏆 Qualified</h2>` + q.map((p, i) => card(p, i + 1, i === 0)).join("");
     h += `<div class="divider"><span></span></div>`;
   }
   if (nq.length) h += `<h2>Chasing 1,000,000 kWh</h2>` + nq.map(p => card(p)).join("");
+  if (waiting) h += `<div class="waiting">🎄 Some of the team hasn't gotten on the board yet.<br><b>Close a deal and you're on it!</b></div>`;
   document.getElementById("board").innerHTML = h;
   requestAnimationFrame(() => setTimeout(() => {
     document.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%");
