@@ -333,9 +333,9 @@ render = function () {
 
 snow();
 load();
-// snow every 10 s, money every 20 s (same speed as snow), sleigh every 4th wave
+// snow + money every 10 s (same speed), sleigh every 4th wave
 let waves = 0;
-function wave() { snowWave(); if (waves % 2 === 0) cashBurst(); if (waves++ % 4 === 1) setTimeout(sleigh, 2000); }
+function wave() { snowWave(); cashBurst(); if (waves++ % 4 === 1) setTimeout(sleigh, 2000); }
 setTimeout(() => { wave(); setInterval(wave, 10000); }, 1500);
 if (location.hash === "#party") setTimeout(() => { confetti(); toast("🎉 New deal on the board!"); }, 1500);
 setInterval(tick, 1000);
