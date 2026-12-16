@@ -5,8 +5,8 @@
  "start": "2026-12-01",
  "end": "2026-12-24",
  "deadline_iso": "2026-12-25T00:00:00-06:00",
- "updated_iso": "2026-12-16T08:25:05.967696-06:00",
- "updated_label": "8:25 AM Wed 12/16",
+ "updated_iso": "2026-12-16T12:01:08.579096-06:00",
+ "updated_label": "12:01 PM Wed 12/16",
  "players": [
   {
    "name": "Jake",
@@ -19,8 +19,8 @@
   {
    "name": "Louie",
    "nickname": "Beast Mode",
-   "kwh": 52624,
-   "deals": 3,
+   "kwh": 322486,
+   "deals": 4,
    "qualified": false,
    "is_louie": true
   },
