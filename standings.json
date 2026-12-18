@@ -5,13 +5,13 @@
  "start": "2026-12-01",
  "end": "2026-12-24",
  "deadline_iso": "2026-12-25T00:00:00-06:00",
- "updated_iso": "2026-12-18T04:28:32.135450-06:00",
- "updated_label": "4:28 AM Fri 12/18",
+ "updated_iso": "2026-12-18T05:28:35.439928-06:00",
+ "updated_label": "5:28 AM Fri 12/18",
  "players": [
   {
    "name": "Jake",
    "nickname": "The Flash",
-   "kwh": 2278578,
+   "kwh": 2763595,
    "deals": 1,
    "qualified": true,
    "is_louie": false
@@ -19,7 +19,7 @@
   {
    "name": "Louie",
    "nickname": "Beast Mode",
-   "kwh": 907552,
+   "kwh": 947248,
    "deals": 6,
    "qualified": false,
    "is_louie": true
