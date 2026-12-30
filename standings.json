@@ -4,9 +4,9 @@
  "min_kwh": 1000000,
  "start": "2026-12-01",
  "end": "2026-12-31",
- "deadline_iso": "2026-12-25T00:00:00-06:00",
- "updated_iso": "2026-12-30T10:30:09.272029-06:00",
- "updated_label": "10:30 AM Wed 12/30",
+ "deadline_iso": "2027-01-01T00:00:00-06:00",
+ "updated_iso": "2026-12-30T10:31:55.237388-06:00",
+ "updated_label": "10:31 AM Wed 12/30",
  "players": [
   {
    "name": "Louie",
