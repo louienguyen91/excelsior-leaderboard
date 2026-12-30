@@ -3,16 +3,16 @@
  "prize": 1000,
  "min_kwh": 1000000,
  "start": "2026-12-01",
- "end": "2026-12-24",
+ "end": "2026-12-31",
  "deadline_iso": "2026-12-25T00:00:00-06:00",
- "updated_iso": "2026-12-30T09:53:07.184423-06:00",
- "updated_label": "9:53 AM Wed 12/30",
+ "updated_iso": "2026-12-30T10:30:09.272029-06:00",
+ "updated_label": "10:30 AM Wed 12/30",
  "players": [
   {
    "name": "Louie",
    "nickname": "Beast Mode",
-   "kwh": 3025683,
-   "deals": 8,
+   "kwh": 3776319,
+   "deals": 9,
    "qualified": true,
    "is_louie": true
   },
