@@ -5,8 +5,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "deadline_iso": "2027-01-01T00:00:00-06:00",
- "updated_iso": "2027-01-01T04:56:28.822447-06:00",
- "updated_label": "4:56 AM Fri 1/1",
+ "updated_iso": "2027-01-01T05:56:33.295041-06:00",
+ "updated_label": "5:56 AM Fri 1/1",
  "players": [
   {
    "name": "Louie",
@@ -19,7 +19,7 @@
   {
    "name": "Jake",
    "nickname": "The Flash",
-   "kwh": 2763595,
+   "kwh": 2312004,
    "deals": 1,
    "qualified": true,
    "is_louie": false
